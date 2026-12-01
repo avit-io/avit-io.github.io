@@ -1,7 +1,6 @@
 ---
 title: "Ocra: dai colori per parola ai colori per valutazione"
 date: 2026-12-01T09:00:00+01:00
-draft: true
 abstract: >
   Un tema per il codice di solito colora le parole per categoria: stringa, numero, parola
   chiave. Ocra prova a colorarle per quello che ne fa l'interprete: un valore, un nome che nasce,
