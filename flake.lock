@@ -39,11 +39,11 @@
         "nixpkgs": "nixpkgs"
       },
       "locked": {
-        "lastModified": 1796135707,
-        "narHash": "sha256-EhM3j1HrmqAFzPgz1t8luk0qABV6Vv4WjQDN4Hadmzw=",
+        "lastModified": 1796138613,
+        "narHash": "sha256-AfX6GB9OIC9CmIaQNEc+Ax3U5hELxq5NkAztp5xdrr4=",
         "owner": "avit-io",
         "repo": "bottega",
-        "rev": "a3ebdbcfde8e9a839839f849f48dbf95e6e6f127",
+        "rev": "e81f2398e21f05b2bbc225c5e546c0247b04d6f2",
         "type": "github"
       },
       "original": {
