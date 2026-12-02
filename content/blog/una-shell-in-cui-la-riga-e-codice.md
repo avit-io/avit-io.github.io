@@ -1,16 +1,17 @@
 ---
 title: "Una shell in cui la riga è codice"
 date: 2026-12-02T08:00:00+01:00
-draft: true
+draft: false
 abstract: >
-  Un'idea, non ancora un'implementazione: banco, una shell in cui si scrive in bottega. La riga
+  Banco, una shell in cui si scrive in bottega. La riga
   si controlla prima di eseguirla, il comando è un dato che si può guardare, e il risultato è un
   dato che si può usare. Una riga che funziona diventa una funzione, una funzione una procedura,
   e le procedure si compongono: è quasi un SDK, che cresce con l'uso. E Claude Code, invece di
   reinventare ogni volta una riga di bash, trova un sistema da comporre.
 ---
 
-**In sintesi.** Questo post descrive un'idea, non un sistema che esiste. Banco è una shell in cui
+**In sintesi.** Questo post è nato come un'idea, e nel frattempo banco esiste: `nix run .#banco`,
+nel repo di bottega. Banco è una shell in cui
 al prompt si scrive in bottega, il linguaggio con i tipi su cui costruisco gli altri miei
 strumenti. Prima di eseguire, banco controlla la riga come un programma. Quello che esegue è un
 piano, un dato che posso guardare prima che tocchi il mondo. Quello che torna, quando lo
@@ -61,8 +62,8 @@ Un comando qualunque si scrive così, ed esegue come mi aspetto:
 [shop-api] banco> (git "status")
 ```
 
-**Un errore si vede prima.** La issue non dichiara `kubectl`, quindi per banco quel nome non
-esiste. Non è un *command not found* a metà di uno script: la riga viene rifiutata e non parte
+**Un errore si vede prima.** Quando la issue dichiarerà i suoi strumenti, e non dichiara `kubectl`,
+per banco quel nome non esisterà. Non è un *command not found* a metà di uno script: la riga viene rifiutata e non parte
 niente.
 
 ```racket
@@ -75,7 +76,7 @@ mondo:
 
 ```racket
 [shop-api] banco> ,plan (into (git "log" "--oneline") (grep "fix"))
-(run (into (exec "git" (list "log" "--oneline")) (exec "grep" (list "fix"))))
+(ask (process (into (exec "git" (list "log" "--oneline")) (exec "grep" (list "fix")))))
 ```
 
 **Il risultato può essere un dato, non testo.** Al posto della riga con `grep` e `awk`:
@@ -112,7 +113,7 @@ scrivo segue quella struttura, ma prende solo i campi che mi servono:
 
 (claim pods (→ String (Cmd (List Pod))))
 (define (pods ns)
-  (bind (read-as PodList (kubectl "get" "pods" "-n" ns "-o" "json"))
+  (bind (read-as PodList (stdout (kubectl "get" "pods" "-n" ns "-o" "json")))
         (λ (l) (ret (PodList.items l)))))
 ```
 
@@ -207,26 +208,46 @@ tutto bash. In banco ha davanti un **sistema da comporre**.
 - **Usiamo la stessa porta.** Io e Claude entriamo nel luogo allo stesso modo e troviamo le stesse
   procedure. Non c'è una versione per me e una per l'agente.
 
-C'è un collegamento con un'altra idea, [i flussi di lavoro come
-directory](/blog/un-flusso-e-una-directory/), dove l'agente non ha shell e chiede ogni azione sul
+C'è un collegamento con un'altra idea a cui lavoro, i flussi di lavoro come
+directory, dove l'agente non ha shell e chiede ogni azione sul
 mondo in un vocabolario chiuso e tipato. Una riga di banco è proprio un termine di un vocabolario
 chiuso e tipato. Forse le richieste dell'agente nei flussi saranno righe di banco.
 
 ## 7. Come è fatto
 
-Pochi pezzi, e quasi tutti esistono già:
+Pochi pezzi:
 
-- **il prompt** (nuovo): legge la riga, la colora, stampa il risultato, salva la sessione;
-- **il checker** (c'è già, è bottega): controlla la riga e la calcola. Il risultato del calcolo
-  non è un'azione ma un piano;
-- **l'esecutore** (nuovo): lancia i processi del piano e restituisce byte ed exit code. Non decide
-  niente: è l'unico pezzo che tocca il mondo, ed è piccolo apposta;
-- **il lettore** (nuovo): trasforma i byte in un dato seguendo un tipo, come visto sopra.
+- **il prompt**: legge la riga, stampa il risultato, salva la sessione;
+- **il checker**, che è bottega: controlla la riga e la calcola. Il risultato del calcolo non è
+  un'azione ma un piano;
+- **il piano e il suo `apply`**, che non sono di banco ma di bottega, gli stessi per tutti i
+  miei strumenti. Il piano ha un controllo solo (`then`, `branch`, `bind`, `attempt`) e una
+  tabella di richieste al mondo, ciascuna con il tipo della sua risposta;
+- **i gestori**: per banco, quello che lancia i processi e restituisce byte ed exit code. Non
+  decide niente: è il pezzo che tocca il mondo, ed è piccolo apposta;
+- **il lettore**: trasforma i byte in un dato seguendo un tipo, come visto sopra.
+
+Siccome il piano è di bottega, nella stessa riga ci stanno anche gli altri mondi. Disegno, il
+dialetto delle pipeline, non si richiede da un file: il suo vocabolario è già al prompt, e una
+pipeline si compone con un processo come due processi tra loro.
+
+```racket
+banco> (begin (overlay "out" (with-file (host "src") /LEGGIMI "ciao\n"))   ; Dagger
+              (cat "out/LEGGIMI"))                                         ; un processo
+✓ exported /home/…/out  0.0s
+ciao
+banco> (when (exists? (host "src") /go.mod) (echo "è un modulo Go"))
+banco> (enter "~/issues/42")                                                ; il luogo di una issue
+```
+
+Un'osservazione di Dagger decide se parte un processo, e `,plan` mostra a quale mondo va ogni
+passo. Le teorie di disegno, come «il test viene prima del deploy», guardano dentro tutto il
+piano, anche nei passi che non sono di Dagger.
 
 Intorno ci sono due cose che ho già. Il **luogo** della issue dice quali strumenti ci sono, e
-banco li mette in scope. **Ocra**, il mio sistema visivo, dà i colori: il codice si colora in base
-a ciò che fa, quello che esegue in blu di Prussia e i valori in terra verde. Banco non indovina i
-ruoli con una regex: li sa, perché ha già controllato la riga.
+banco li mette in scope. **Ocra**, il mio sistema visivo, darà i colori: il codice si colorerà in base
+a ciò che fa, quello che esegue in blu di Prussia e i valori in terra verde. Banco non indovinerà i
+ruoli con una regex: li sa già, perché ha già controllato la riga.
 
 ## 8. Un linguaggio totale che parla con il mondo
 
@@ -273,14 +294,16 @@ La linea, alla fine, è netta. Gli errori di nome e di tipo li trova il checker,
 non parte. Gli exit code e le letture fallite sono esiti del mondo, arrivano durante, e sono
 valori.
 
-## 9. Da dove comincio
+## 9. Dove sono arrivato
 
-1. un prompt che controlla e calcola bottega, già con i colori di Ocra;
-2. i comandi veri, eseguiti come processi, e `,plan`;
-3. il lettore, e il primo comando che restituisce un dato;
-4. la sessione salvata come programma;
-5. banco come porta della issue, al posto di bash.
+1. un prompt che controlla e calcola bottega: fatto, con l'editor di riga di Racket;
+2. i comandi veri, eseguiti come processi, e `,plan`: fatto;
+3. il lettore, e il primo comando che restituisce un dato: fatto;
+4. la sessione salvata come programma: fatto, è un modulo `#lang banco`;
+5. banco come porta della issue, al posto di bash: la porta lo sa aprire
+   (`PONTEGGIO_SHELL=banco`), e da banco si entra in un luogo con `enter`.
 
-Il punto 5 è quello che mi interessa di più. Quando ci sarà, io e Claude Code entreremo dalla
-stessa porta in un posto dove ogni cosa che facciamo è un termine: si controlla, si guarda, si
-salva e si riusa.
+Mancano i colori per ruolo, gli strumenti presi dal luogo invece che da tutto il `PATH`, e
+affresco: una pagina che si apre da banco e restituisce una scelta al piano. Il punto che mi
+interessa di più resta il 5: io e Claude Code entriamo dalla stessa porta in un posto dove ogni
+cosa che facciamo è un termine, che si controlla, si guarda, si salva e si riusa.

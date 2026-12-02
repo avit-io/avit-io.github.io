@@ -155,6 +155,13 @@ sono librerie scritte nel linguaggio, più un realizzatore fuori. Un `#lang` nuo
 `evaluate`, non tocca il kernel. Aggiunge parole, e le prove su quelle parole le controlla lo
 stesso nucleo di sempre.
 
+*Aggiornamento, 2 dicembre.* Era vero a metà. I dialetti erano librerie, ma ciascuno si portava
+dietro un pezzo di regole: disegno aveva il suo `then` e il suo `branch`, eseguiti da un
+interprete suo, e ogni `#lang` registrava nel nucleo nomi e zucchero propri. Così una pipeline di
+disegno non si componeva con nient'altro. Ora il piano è uno solo, con un solo `apply`, e un
+dialetto è un vocabolario: le sue descrizioni, le sue richieste al mondo e chi le soddisfa. I
+principi sono in [`PRINCIPLES.md`](https://github.com/avit-io/bottega/blob/main/PRINCIPLES.md).
+
 Il nome viene dalla bottega rinascimentale, dove il disegno diventava opera e l'apprendista
 cominciava da due esercizi: una sfera con la sua luce, e un pavimento in prospettiva. Disegno e
 prospettiva sono due dei tre dialetti. Il terzo, l'affresco, è quello che si dipinge sull'intonaco
