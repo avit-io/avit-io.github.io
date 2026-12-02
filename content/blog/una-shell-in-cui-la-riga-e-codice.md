@@ -67,13 +67,13 @@ li dichiara banco stesso, in una libreria. Gli altri li dichiaro io, una volta, 
 banco parte:
 
 ```racket
-(claim kubectl Command)
-(define kubectl (command "kubectl"))
+(claim terraform Command)
+(define terraform (command "terraform"))
 ```
 
 `Command` è il tipo di una funzione che prende quante stringhe le si danno. In bottega un tipo
 può calcolare l'arità, e sono gli argomenti a sceglierla. Per un comando al volo, senza
-dichiarare niente, c'è `(command "git" "status")`.
+dichiarare niente, c'è `(command "kubectl" "get" "pods")`.
 
 **Un errore si vede prima.** Un nome che non ho dichiarato non esiste. Non è un *command not
 found* a metà di uno script: la riga viene rifiutata e non parte niente.
