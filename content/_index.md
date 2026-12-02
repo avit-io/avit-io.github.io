@@ -8,12 +8,13 @@ workshops:
       - { name: penelope, url: "https://github.com/avit-io/penelope" }
       - { name: janus, url: "https://github.com/avit-io/janus" }
   - name: racket
-    line: "il codice è dato: scheme, sicp e il ciclo eval/apply; un nucleo mltt alla maniera di pie e una torre di linguaggi sopra."
+    line: "il codice è dato: scheme, sicp e il ciclo eval/apply; un nucleo mltt alla maniera di pie, un linguaggio solo e i suoi mondi."
     items:
       - { name: bottega, url: "https://github.com/avit-io/bottega" }
-      - { name: "#lang disegno", url: "https://github.com/avit-io/bottega/tree/main/disegno" }
-      - { name: "#lang prospettiva", url: "https://github.com/avit-io/bottega/tree/main/prospettiva" }
-      - { name: "#lang affresco", url: "https://github.com/avit-io/bottega/tree/main/affresco" }
+      - { name: disegno, url: "https://github.com/avit-io/bottega/tree/main/disegno" }
+      - { name: prospettiva, url: "https://github.com/avit-io/bottega/tree/main/prospettiva" }
+      - { name: affresco, url: "https://github.com/avit-io/bottega/tree/main/affresco" }
+      - { name: banco, url: "https://github.com/avit-io/bottega/tree/main/banco" }
 ---
 
 <p class="home-intro">Teoria dei tipi e matematica costruttiva, in due officine: Agda, dove una prova è un programma, e Racket, dove un linguaggio è un dato. Sul confine tra ciò che il calcolo decide e ciò che una prova deve istituire.</p>
