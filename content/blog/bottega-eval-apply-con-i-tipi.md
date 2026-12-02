@@ -115,9 +115,9 @@ pezzo nuovo, i vincoli tra i livelli, sta in un file di poco più di cento righe
 ## 4. Un linguaggio, più mondi
 
 Racket è un linguaggio per fare linguaggi, e un `#lang` potrebbe decidere che cosa vuol dire il
-resto del file. Bottega ne usa poco apposta: il linguaggio è uno, e `#lang disegno` dice soltanto
-come si legge un file e che cosa fa il suo `main`, con gli stessi tre momenti per tutti (`check`,
-`plan`, `run`). Un mondo è un vocabolario: una libreria con le sue descrizioni, le richieste che
+resto del file. Bottega non lo fa: il linguaggio è uno, `#lang bottega`, e chi esegue il `main`
+lo dice il suo tipo. Un piano va all'`apply` comune, un programma ad affresco, un valore a
+prospettiva, con gli stessi tre momenti per tutti (`check`, `plan`, `run`). Un mondo è un vocabolario: una libreria con le sue descrizioni, le richieste che
 può fare al suo pezzo di mondo e un gestore che le soddisfa. Un modulo può richiederne più d'uno,
 e al prompt di banco sono tutti in scope. Il programma dichiara un piano come dato, il type
 checker ne prova le proprietà, il gestore lo porta nel mondo. Le prove si cancellano; restano le
