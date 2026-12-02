@@ -26,18 +26,22 @@ groups:
     items:
       - name: bottega
         url: https://github.com/avit-io/bottega
-        desc: a total mltt core in racket, in the style of pie — Π, Σ, ≡, data, refl by computation
-      - name: "#lang disegno"
+        desc: a total mltt core in racket, in the style of pie — one language, one plan, many worlds as vocabularies
+      - name: disegno
         url: https://github.com/avit-io/bottega/tree/main/disegno
-        desc: dagger pipelines declared, not run — the plan is data, then graphql
+        desc: the world of dagger pipelines — the plan is data, then graphql
         dep: bottega
-      - name: "#lang prospettiva"
+      - name: prospettiva
         url: https://github.com/avit-io/bottega/tree/main/prospettiva
-        desc: one model, many environments as projections — the invariants are theorems, nix is the store
+        desc: the world of models — many environments as projections, the invariants are theorems, nix is the store
         dep: bottega
-      - name: "#lang affresco"
+      - name: affresco
         url: https://github.com/avit-io/bottega/tree/main/affresco
-        desc: the elm architecture, total and server-side — the tests are proofs
+        desc: the world of programs — the elm architecture, total and server-side, the tests are proofs
+        dep: bottega
+      - name: banco
+        url: https://github.com/avit-io/bottega/tree/main/banco
+        desc: the world of processes, and its shell — a line is a term, checked before it runs
         dep: bottega
       - name: disegno
         url: https://github.com/avit-io/disegno

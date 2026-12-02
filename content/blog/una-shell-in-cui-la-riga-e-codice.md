@@ -116,8 +116,8 @@ scrivo segue quella struttura, ma prende solo i campi che mi servono:
 
 ```racket
 (record Meta (name String))
-(record Container (ready Bool) (restart-count Nat))
-(record Status (phase String) (container-statuses (Maybe (List Container))))
+(record Container (ready Bool) (restartCount Nat))
+(record Status (phase String) (containerStatuses (Maybe (List Container))))
 (record Pod (metadata Meta) (status Status))
 (record PodList (items (List Pod)))
 
@@ -135,17 +135,18 @@ E una volta che ho i dati, quello che voglio sapere si scrive con le funzioni de
 
 (claim ready? (→ Pod Bool))      ; un pod in attesa non ha ancora container: non è pronto
 (define (ready? p)
-  (match (Status.container-statuses (Pod.status p))
+  (match (Status.containerStatuses (Pod.status p))
     (nothing    false)
     ((just cs)  (all Container.ready cs))))
 ```
 
 Sono dichiarazioni e funzioni pure, non codice che legge testo. Il resto del JSON si ignora:
 `apiVersion`, i `namespace`, le decine di campi che non ho nominato. A leggerlo ci pensa un pezzo
-solo di banco, uguale per ogni strumento, che segue il tipo:
-- un oggetto diventa un record, per nome di campo, e il campo `restart-count` legge la chiave
-  `restartCount`;
-- una stringa fra poche possibili può diventare un'enumerazione;
+solo di bottega, uguale per ogni strumento, che segue il tipo:
+- un oggetto diventa un record, e la chiave è il nome del campo, così come lo scrive lo
+  strumento: per questo il campo si chiama `restartCount`. Il lettore non indovina varianti;
+- una stringa fra poche possibili può diventare un'enumerazione, se i costruttori hanno i nomi
+  che usa lo strumento (`Running`, `Pending`);
 - una chiave che può mancare diventa un `Maybe`: qui `containerStatuses`, che un pod appena
   creato non ha ancora.
 
