@@ -62,11 +62,13 @@ Un comando qualunque si scrive così, ed esegue come mi aspetto:
 [shop-api] banco> (git "status")
 ```
 
-Perché `git` sia un nome, lo dichiaro una volta, nel file con cui banco parte:
+Perché `git` sia un nome qualcuno lo deve dichiarare. I comandi di base (`ls`, `grep`, `git`…)
+li dichiara banco stesso, in una libreria. Gli altri li dichiaro io, una volta, nel file con cui
+banco parte:
 
 ```racket
-(claim git Command)
-(define git (command "git"))
+(claim kubectl Command)
+(define kubectl (command "kubectl"))
 ```
 
 `Command` è il tipo di una funzione che prende quante stringhe le si danno. In bottega un tipo
