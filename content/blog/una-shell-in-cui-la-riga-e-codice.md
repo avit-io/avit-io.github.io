@@ -65,13 +65,13 @@ Un comando qualunque si scrive così, ed esegue come mi aspetto:
 Perché `git` sia un nome, lo dichiaro una volta, nel file con cui banco parte:
 
 ```racket
-(claim git Program)
-(define git (program "git"))
+(claim git Command)
+(define git (command "git"))
 ```
 
-`Program` è il tipo di una funzione che prende quante stringhe le si danno. In bottega un tipo
+`Command` è il tipo di una funzione che prende quante stringhe le si danno. In bottega un tipo
 può calcolare l'arità, e sono gli argomenti a sceglierla. Per un comando al volo, senza
-dichiarare niente, c'è `(program "git" "status")`.
+dichiarare niente, c'è `(command "git" "status")`.
 
 **Un errore si vede prima.** Un nome che non ho dichiarato non esiste. Non è un *command not
 found* a metà di uno script: la riga viene rifiutata e non parte niente.
