@@ -2,20 +2,20 @@
 title: "Bottega: eval/apply con i tipi"
 date: 2026-11-27T08:00:00+01:00
 abstract: >
-  Bottega è un linguaggio totale con tipi dipendenti, scritto in Racket nella forma di Pie, e
-  sopra di lui tre linguaggi per casi d'uso diversi. Il suo cuore è l'eval/apply del post
-  precedente, con una cosa in più: i valori bloccati, che restano dove nessuna regola si applica.
-  Da lì vengono refl, il confronto tra termini aperti e un kernel di quarantacinque righe. Ogni
-  dialetto è una libreria e un realizzatore sopra lo stesso nucleo: le pipeline per Dagger, la
-  configurazione per Nix, l'architettura di Elm. In tutti e tre i test sono prove.
+  Bottega è un linguaggio totale con tipi dipendenti, scritto in Racket nella forma di Pie. Il
+  suo cuore è l'eval/apply del post precedente, con una cosa in più: i valori bloccati, che
+  restano dove nessuna regola si applica. Da lì vengono refl, il confronto tra termini aperti e
+  un kernel di quarantacinque righe. Il linguaggio è uno solo, e i mondi sono vocabolari: le
+  pipeline per Dagger, la configurazione per Nix, l'architettura di Elm. In tutti i test sono
+  prove.
 ---
 
 **In sintesi.** [Il post precedente](/blog/eval-apply-impalcatura/) finiva sotto il λ, dove
 eval/apply da solo non basta e un type checker deve confrontare termini con variabili libere.
 [Bottega](https://github.com/avit-io/bottega) è il posto dove ho costruito quella risposta. È un
 linguaggio totale con tipi dipendenti, scritto in Racket, con la sintassi di Pie: `claim`, poi
-`define`, solo tonde. Sopra il nucleo ci sono tre `#lang`, ciascuno per un mestiere. Questo post
-segue il percorso dall'`eval` al dialetto.
+`define`, solo tonde. Sullo stesso nucleo stanno più mondi, ciascuno per un mestiere. Questo post
+segue il percorso dall'`eval` al mondo.
 
 ## 1. Lo stesso eval, con i tipi
 
@@ -112,15 +112,18 @@ giro gli universi sono diventati cumulativi e polimorfi, come in Lean: un `(∀ 
 a ogni livello, e una lista di piani, `List (Cmd A)`, è finalmente un dato come gli altri. Il
 pezzo nuovo, i vincoli tra i livelli, sta in un file di poco più di cento righe, anche lui fidato.
 
-## 4. Un nucleo, tre mestieri
+## 4. Un linguaggio, più mondi
 
-Racket è un linguaggio per fare linguaggi. Un `#lang` è un modulo che decide come leggere e
-come espandere il resto del file. Bottega usa questa torre così: ogni dialetto riesporta il
-nucleo, aggiunge una libreria e un vocabolario, e consegna il risultato a qualcosa che esiste
-già. Il programma dichiara un piano come dato, il type checker ne prova le proprietà, il
-realizzatore lo esegue. Le prove si cancellano; restano le forme normali.
+Racket è un linguaggio per fare linguaggi, e un `#lang` potrebbe decidere che cosa vuol dire il
+resto del file. Bottega ne usa poco apposta: il linguaggio è uno, e `#lang disegno` dice soltanto
+come si legge un file e che cosa fa il suo `main`, con gli stessi tre momenti per tutti (`check`,
+`plan`, `run`). Un mondo è un vocabolario: una libreria con le sue descrizioni, le richieste che
+può fare al suo pezzo di mondo e un gestore che le soddisfa. Un modulo può richiederne più d'uno,
+e al prompt di banco sono tutti in scope. Il programma dichiara un piano come dato, il type
+checker ne prova le proprietà, il gestore lo porta nel mondo. Le prove si cancellano; restano le
+forme normali.
 
-**`#lang disegno`** descrive pipeline per [Dagger](https://dagger.io): build, test, rilasci.
+**Disegno** descrive pipeline per [Dagger](https://dagger.io): build, test, rilasci.
 La pipeline non si esegue mentre la si scrive: è un valore, che diventa GraphQL solo alla fine.
 Così se ne possono dimostrare le proprietà di ordine:
 
@@ -130,7 +133,7 @@ Così se ne possono dimostrare le proprietà di ordine:
 (define (prod-dopo-staging src) auto)
 ```
 
-**`#lang prospettiva`** descrive un servizio una volta sola, e ogni ambiente come una sua
+**Prospettiva** descrive un servizio una volta sola, e ogni ambiente come una sua
 proiezione. Ne escono i file di configurazione, attraverso Nix. I teoremi sono le invarianti
 della proiezione, provati per ogni ambiente:
 
@@ -140,7 +143,7 @@ della proiezione, provati per ogni ambiente:
 (define qa≈prod auto)
 ```
 
-**`#lang affresco`** è l'architettura di Elm, lato server: un modello, un `update` totale, una
+**Affresco** è l'architettura di Elm, lato server: un modello, un `update` totale, una
 vista. Il runtime tiene il modello e manda al browser solo le differenze. La vista arriva al
 browser attraverso `reify`, lo stesso readback del type checker: il valore della vista viene
 riletto come forma normale, e la forma normale diventa HTML. I test sono prove, anche sulla
@@ -158,8 +161,8 @@ errore di compilazione adesso, sulla riga della prova.
 ## 5. L'impalcatura, di nuovo
 
 Il post precedente diceva che, una volta costruito eval/apply, la riscrittura si può
-dimenticare. Bottega spinge l'idea un passo più in là. Neanche i dialetti hanno regole proprie:
-sono librerie scritte nel linguaggio, più un realizzatore fuori. Un `#lang` nuovo non tocca
+dimenticare. Bottega spinge l'idea un passo più in là. Neanche i mondi hanno regole proprie:
+sono librerie scritte nel linguaggio, più un gestore fuori. Un mondo nuovo non tocca
 `evaluate`, non tocca il kernel. Aggiunge parole, e le prove su quelle parole le controlla lo
 stesso nucleo di sempre.
 
@@ -172,8 +175,8 @@ principi sono in [`PRINCIPLES.md`](https://github.com/avit-io/bottega/blob/main/
 
 Il nome viene dalla bottega rinascimentale, dove il disegno diventava opera e l'apprendista
 cominciava da due esercizi: una sfera con la sua luce, e un pavimento in prospettiva. Disegno e
-prospettiva sono due dei tre dialetti. Il terzo, l'affresco, è quello che si dipinge sull'intonaco
+prospettiva sono due dei mondi. Un altro, l'affresco, è quello che si dipinge sull'intonaco
 fresco, una giornata alla volta, quando l'impalcatura è già montata.
 
 Il codice è su [GitHub](https://github.com/avit-io/bottega), con un libro di esercizi e un
-ricettario per ciascun dialetto.
+ricettario per ciascun mondo.
