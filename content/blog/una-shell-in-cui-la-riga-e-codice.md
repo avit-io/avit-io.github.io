@@ -48,7 +48,7 @@ leggerne l'uscita, oggi non c'è più. Il lavoro non si accumula.
 > Al prompt si scrive in bottega. Prima di eseguire, banco controlla la riga; quello che esegue
 > è un dato che si può guardare; quello che torna è un dato che si può usare.
 
-Bottega fa già questa cosa, in grande. Un programma in disegno, il suo dialetto per le pipeline,
+Bottega fa già questa cosa, in grande. Un programma in disegno, il suo mondo per le pipeline,
 è un piano: prima lo si controlla, poi lo si guarda, e solo alla fine Dagger lo esegue. Banco è
 la stessa cosa in piccolo, una riga alla volta, e chi esegue sono i processi del sistema.
 
@@ -149,7 +149,7 @@ solo di banco, uguale per ogni strumento, che segue il tipo:
 - una chiave che può mancare diventa un `Maybe`: qui `containerStatuses`, che un pod appena
   creato non ha ancora.
 
-È la stessa regola con cui prospettiva, il dialetto dei modelli, scrive i suoi valori in YAML,
+È la stessa regola con cui prospettiva, il mondo dei modelli, scrive i suoi valori in YAML,
 letta al contrario.
 
 Se il JSON non ha la forma attesa, perché lo strumento ha cambiato versione o ha scritto un
@@ -238,7 +238,7 @@ Pochi pezzi:
 - **il lettore**: trasforma i byte in un dato seguendo un tipo, come visto sopra.
 
 Siccome il piano è di bottega, nella stessa riga ci stanno anche gli altri mondi. Disegno, il
-dialetto delle pipeline, non si richiede da un file: il suo vocabolario è già al prompt, e una
+mondo delle pipeline, non si richiede da un file: il suo vocabolario è già al prompt, e una
 pipeline si compone con un processo come due processi tra loro.
 
 ```racket
