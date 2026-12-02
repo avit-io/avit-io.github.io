@@ -62,13 +62,23 @@ Un comando qualunque si scrive così, ed esegue come mi aspetto:
 [shop-api] banco> (git "status")
 ```
 
-**Un errore si vede prima.** Quando la issue dichiarerà i suoi strumenti, e non dichiara `kubectl`,
-per banco quel nome non esisterà. Non è un *command not found* a metà di uno script: la riga viene rifiutata e non parte
-niente.
+Perché `git` sia un nome, lo dichiaro una volta, nel file con cui banco parte:
+
+```racket
+(claim git Program)
+(define git (program "git"))
+```
+
+`Program` è il tipo di una funzione che prende quante stringhe le si danno. In bottega un tipo
+può calcolare l'arità, e sono gli argomenti a sceglierla. Per un comando al volo, senza
+dichiarare niente, c'è `(program "git" "status")`.
+
+**Un errore si vede prima.** Un nome che non ho dichiarato non esiste. Non è un *command not
+found* a metà di uno script: la riga viene rifiutata e non parte niente.
 
 ```racket
 [shop-api] banco> (kubectl "get" "pods")
-✗ kubectl: non è uno strumento di questo luogo
+✗ unknown name: kubectl
 ```
 
 **Prima di eseguire posso guardare.** Una riga è un dato, e `,plan` lo mostra senza toccare il
@@ -237,7 +247,7 @@ banco> (begin (overlay "out" (with-file (host "src") /LEGGIMI "ciao\n"))   ; Dag
 ✓ exported /home/…/out  0.0s
 ciao
 banco> (when (exists? (host "src") /go.mod) (echo "è un modulo Go"))
-banco> (enter "~/issues/42")                                                ; il luogo di una issue
+banco> (enter "issues/42")                                                  ; il luogo di una issue
 ```
 
 Un'osservazione di Dagger decide se parte un processo, e `,plan` mostra a quale mondo va ogni
@@ -245,7 +255,7 @@ passo. Le teorie di disegno, come «il test viene prima del deploy», guardano d
 piano, anche nei passi che non sono di Dagger.
 
 Intorno ci sono due cose che ho già. Il **luogo** della issue dice quali strumenti ci sono, e
-banco li mette in scope. **Ocra**, il mio sistema visivo, darà i colori: il codice si colorerà in base
+banco li metterà in scope: oggi li cerca lì quando un passo parte, ma i nomi li dichiaro io. **Ocra**, il mio sistema visivo, darà i colori: il codice si colorerà in base
 a ciò che fa, quello che esegue in blu di Prussia e i valori in terra verde. Banco non indovinerà i
 ruoli con una regex: li sa già, perché ha già controllato la riga.
 
@@ -294,7 +304,22 @@ La linea, alla fine, è netta. Gli errori di nome e di tipo li trova il checker,
 non parte. Gli exit code e le letture fallite sono esiti del mondo, arrivano durante, e sono
 valori.
 
-## 9. Dove sono arrivato
+## 9. Ridotto ai principi
+
+*Aggiornamento, 2 dicembre.* La prima versione di banco aveva delle scorciatoie. Il prompt
+riscriveva la riga prima di controllarla: un nome era un programma se stava nel `PATH`, un
+percorso relativo diventava assoluto, un glob si stendeva tra gli argomenti. Funzionava, ma il
+significato di una riga dipendeva dal mondo, e la sessione salvata non era lo stesso programma
+che avevo scritto. Erano impalcatura scambiata per zucchero.
+
+Ora la riga è il termine scritto. Le comodità sono tornate, ma come linguaggio. L'arità la calcola
+un tipo. Un programma è una descrizione, quindi si compone: `(into (git "log") (grep "fix"))` è
+una pipe, `(write-to "f" (ls))` un file. Diventa un passo perché `run` è una coercione
+dichiarata: dove si aspetta un passo e c'è una descrizione, l'elaboratore la inserisce, e `,plan`
+lo mostra. Ogni trucco che ho tolto era il segno di un limite del nucleo, e i limiti si sono
+risolti lì.
+
+## 10. Dove sono arrivato
 
 1. un prompt che controlla e calcola bottega: fatto, con l'editor di riga di Racket;
 2. i comandi veri, eseguiti come processi, e `,plan`: fatto;
@@ -303,7 +328,6 @@ valori.
 5. banco come porta della issue, al posto di bash: la porta lo sa aprire
    (`PONTEGGIO_SHELL=banco`), e da banco si entra in un luogo con `enter`.
 
-Mancano i colori per ruolo, gli strumenti presi dal luogo invece che da tutto il `PATH`, e
-affresco: una pagina che si apre da banco e restituisce una scelta al piano. Il punto che mi
+Mancano i colori per ruolo, gli strumenti dichiarati dal luogo invece che da me, e affresco: una pagina che si apre da banco e restituisce una scelta al piano. Il punto che mi
 interessa di più resta il 5: io e Claude Code entriamo dalla stessa porta in un posto dove ogni
 cosa che facciamo è un termine, che si controlla, si guarda, si salva e si riusa.

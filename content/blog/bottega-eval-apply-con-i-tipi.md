@@ -104,6 +104,14 @@ Il resto della totalità sta prima: ricorsione strutturale, copertura dei casi, 
 stretta dei tipi induttivi. Un programma bottega termina, e una prova bottega non può girare a
 vuoto.
 
+*Aggiornamento, 2 dicembre.* «Quarantacinque righe» era vero, ma raccontava metà della fiducia.
+Copertura dei casi, terminazione, positività e livelli dei `data` non li controlla il kernel: li
+controlla il codice che gli sta intorno, e un suo errore renderebbe la logica incoerente senza
+che il kernel se ne accorga. Sono fidati quanto lui, e ora i principi lo dicono. Nello stesso
+giro gli universi sono diventati cumulativi e polimorfi, come in Lean: un `(∀ ((A Type)) …)` vale
+a ogni livello, e una lista di piani, `List (Cmd A)`, è finalmente un dato come gli altri. Il
+pezzo nuovo, i vincoli tra i livelli, sta in un file di poco più di cento righe, anche lui fidato.
+
 ## 4. Un nucleo, tre mestieri
 
 Racket è un linguaggio per fare linguaggi. Un `#lang` è un modulo che decide come leggere e
