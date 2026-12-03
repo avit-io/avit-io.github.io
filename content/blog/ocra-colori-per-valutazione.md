@@ -10,7 +10,7 @@ abstract: >
   colori, è fatto.
 ---
 
-**In sintesi.** [Ocra](https://github.com/avit-io/bottega/blob/main/affresco/ocra.rkt) è la
+**In sintesi.** [Ocra](https://github.com/avit-io/bottega/blob/main/ocra/main.rkt) è la
 palette di questo sito e del mio editor: pigmenti di terra, un chiaro su carta e uno scuro che
 resta ocra anche al buio. Fino a ieri colorava il codice come quasi tutti i temi, per categoria
 di parola. Questo post racconta l'idea di cambiare la domanda: non più «che parola è?», ma
@@ -131,4 +131,4 @@ in bottega che usa Check Syntax di Racket, o l'elaboratore di bottega, e manda s
 con i ruoli esatti, compresi i tre gradi del lookup. Lì Ocra smette di essere una tabella. Lo
 stesso valutatore che controlla il programma ne decide anche i colori.
 
-Il codice è su [GitHub](https://github.com/avit-io/bottega), in `affresco/ocra.rkt`.
+Il codice è su [GitHub](https://github.com/avit-io/bottega), in `ocra/main.rkt`.
