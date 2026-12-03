@@ -327,7 +327,7 @@ risolti lì.
 1. un prompt che controlla e calcola bottega: fatto, con l'editor di riga di Racket;
 2. i comandi veri, eseguiti come processi, e `,plan`: fatto;
 3. il lettore, e il primo comando che restituisce un dato: fatto;
-4. la sessione salvata come programma: fatto, è un modulo `#lang banco`;
+4. la sessione salvata come programma: fatto, è uno script che `banco` riesegue, ricontrollato tutto prima della prima riga;
 5. banco come porta della issue, al posto di bash: la porta lo sa aprire
    (`PONTEGGIO_SHELL=banco`), e da banco si entra in un luogo con `enter`.
 
