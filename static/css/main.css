@@ -386,15 +386,15 @@ article { max-width: var(--measure); }
   .proj-dep { grid-column: 1; }
 }
 
-/* ── Two workshops: agda and racket, side by side, same weight ──────────── */
-.workshops { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; }
+/* ── The workshops: agda, racket, emacs lisp, side by side, same weight ─── */
+.workshops { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
 .workshop { min-width: 0; }
 .workshop p { font-size: 0.92rem; line-height: 1.5; color: var(--muted); margin: 0.8rem 0 0.6rem; }
 .workshop ul { list-style: none; margin: 0; padding: 0; }
 .workshop li { font-family: var(--font-mono); font-size: 0.85rem; padding: 0.3rem 0; border-bottom: 1px dotted var(--border); }
 .workshop a { text-decoration: none; }
 .workshop a:hover { text-decoration: underline dotted; text-underline-offset: 3px; }
-@media (max-width: 600px) { .workshops { grid-template-columns: 1fr; gap: 2rem; } }
+@media (max-width: 720px) { .workshops { grid-template-columns: 1fr; gap: 2rem; } }
 
 /* ── Figures: a drawing in dots, and a caption in the muted ink ─────────── */
 figure { margin: 2rem 0; }
